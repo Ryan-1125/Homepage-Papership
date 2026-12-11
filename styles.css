@@ -116,12 +116,14 @@ body {
   gap: 16px; /* 可修改：按钮之间的间距 */
 }
 /* 功能按钮基础样式 */
+.link-btn[href^="https://blogs."] { --hue: 240; }
+.link-btn[href^="https://notes."] { --hue: 300; }
 .link-btn {
   display: block;
   padding: 15px 22px; /* 可修改：按钮内边距 */
   border-radius: 12px; /* 可修改：按钮圆角 */
-  background: #2563eb; /* 可修改：亮色模式按钮背景色 */
-  color: #fff; /* 可修改：按钮文字颜色 */
+  background: oklch(0.70 0.14 var(--hue));
+  color: #101827;
   text-decoration: none;
   font-weight: 600; /* 可修改：按钮文字粗细 */
   font-size: 16px; /* 可修改：按钮文字大小 */
@@ -134,6 +136,6 @@ body {
 /* 暗色模式功能按钮适配 */
 @media (prefers-color-scheme: dark) {
   .link-btn {
-    background: #3b82f6; /* 可修改：暗色模式按钮背景色 */
+    background: oklch(0.75 0.14 var(--hue));
   }
 }

@@ -40,14 +40,25 @@
 
     .photo {
       cursor: zoom-in;
-      transition: box-shadow .2s ease, translate .2s ease;
+      transition: box-shadow .28s ease, translate .28s ease, scale .28s ease;
     }
 
     .photo:hover, .photo:focus-visible {
-      translate: 0 -3px;
+      position: relative;
+      z-index: 1;
+      translate: 0 -5px;
+      scale: 1.025;
       box-shadow: 0 4px 6px #2823371c, 0 12px 22px #28233724;
     }
 
+    .photo.pending { opacity: 0; pointer-events: none; }
+    @media (prefers-reduced-motion: reduce) {
+      .photo, .photo:hover, .photo:focus-visible {
+        transition: none;
+        translate: none;
+        scale: none;
+      }
+    }
     .photo.dragging { opacity: .25; }
     .photo.hidden { opacity: 0; }
     .photo img {
@@ -208,6 +219,34 @@
     }
     layout();
     new ResizeObserver(layout).observe(wall);
+
+    // 只为进入视口的照片排队，重新布局或回滚时不重复播放。
+    if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      let nextStart = 0;
+      const observer = new IntersectionObserver(entries => {
+        const visible = entries.filter(entry => entry.isIntersecting)
+          .sort((a, b) => photos.indexOf(a.target) - photos.indexOf(b.target));
+        const now = performance.now();
+        nextStart = Math.max(now, nextStart);
+        for (const { target } of visible) {
+          observer.unobserve(target);
+          target.classList.remove("pending");
+          const reveal = target.animate([
+            { opacity: 0, transform: "translateY(18px)", pointerEvents: "none" },
+            { opacity: 1, transform: "translateY(0)", pointerEvents: "auto" }
+          ], {
+            duration: 480, delay: nextStart - now, fill: "backwards",
+            easing: "cubic-bezier(.22, 1, .36, 1)"
+          });
+          target.addEventListener("focus", () => reveal.finish(), { once: true });
+          nextStart += 65;
+        }
+      });
+      photos.forEach(photo => {
+        photo.classList.add("pending");
+        observer.observe(photo);
+      });
+    }
 
     let dragged;
     wall.addEventListener("dragstart", e => {
