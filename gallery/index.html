@@ -13,62 +13,51 @@
       user-select: none;
     }
 
-    html, body {
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
-    }
-
+    html { scrollbar-gutter: stable; }
     body {
-      background: linear-gradient(90deg, #fef0f7 0%, #fce7f3 25%, #e0f2fe 75%, #e0f2ff 100%);
-      background-attachment: fixed;
+      min-height: 100vh;
+      background: linear-gradient(110deg, #fef0f7, #f5f2fa 48%, #e0f2ff) fixed;
+      --frame: clamp(3px, .35vw, 5px);
     }
 
+    body:has(.preview.active) { overflow: hidden; }
     .wall {
-      position: relative;
-      width: 100vw;
-      height: 100vh;
+      width: min(94%, 1440px);
+      margin: auto;
+      padding: 84px 0 5vw;
+      display: flex;
+      flex-wrap: wrap;
+      gap: clamp(10px, 1.4vw, 24px);
+    }
+
+    .photo, .preview-img-wrapper {
+      background: white;
+      padding: var(--frame);
+      border: 0;
+      border-radius: 4px;
+      box-shadow: 0 2px 3px #2823371c, 0 6px 14px #28233714;
     }
 
     .photo {
-      position: absolute;
-      width: 200px;
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      padding: 12px;
-      border-radius: 10px;
-      border: 1px solid rgba(255,255,255,0.6);
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
-      transition: box-shadow 0.2s ease; /* 移除了 transform 过渡，避免拖拽卡顿 */
-      cursor: grab;
-      /* 改变 transform-origin 让拖拽和缩放更自然 */
-      transform-origin: center center; 
+      cursor: zoom-in;
+      transition: box-shadow .2s ease, translate .2s ease;
     }
 
-    .photo:active {
-      cursor: grabbing;
+    .photo:hover, .photo:focus-visible {
+      translate: 0 -3px;
+      box-shadow: 0 4px 6px #2823371c, 0 12px 22px #28233724;
     }
 
-    .photo:hover {
-      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
-      z-index: 100;
-    }
-
-    /* 隐藏原图的类，当预览打开时，原来的卡片隐身 */
-    .photo.hidden {
-      opacity: 0;
-      pointer-events: none;
-    }
-
+    .photo.dragging { opacity: .25; }
+    .photo.hidden { opacity: 0; }
     .photo img {
-      width: 100%;
       display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
       pointer-events: none;
-      border-radius: 6px;
     }
 
-    /* 全屏预览层 */
     .preview {
       position: fixed;
       top: 0;
@@ -76,7 +65,7 @@
       width: 100vw;
       height: 100vh;
       /* 背景颜色通过 rgba 过渡 */
-      background: rgba(0, 0, 0, 0); 
+      background: rgba(0, 0, 0, 0);
       display: none;
       align-items: center;
       justify-content: center;
@@ -90,9 +79,6 @@
 
     /* 预览图也带上相框效果，这样过渡才无缝 */
     .preview-img-wrapper {
-      background: rgba(255, 255, 255, 1);
-      padding: 12px;
-      border-radius: 10px;
       box-shadow: 0 20px 60px rgba(0,0,0,0.4);
       /* 核心动画曲线：类似苹果的弹性缓动 */
       transition: transform 0.5s cubic-bezier(0.25, 1, 0.3, 1);
@@ -104,12 +90,12 @@
       display: block;
       max-width: 85vw;
       max-height: 85vh;
-      border-radius: 6px;
+      border-radius: 2px;
     }
 
     /* 返回按钮 */
     .back-home {
-      position: fixed;
+      position: absolute;
       top: 20px;
       left: 20px;
       padding: 10px 20px;
@@ -131,164 +117,127 @@
   <div class="preview" id="preview"></div>
 
   <script>
-    // 你可以使用你自己的真实图片链接
-    const images =[
+    // 照片按下列顺序展示
+    const images = [
       //曾经头像
-      "提米.jpg",
-      "幼鸟.jpg",
-      "astro.jpg",
-      "steam娘.jpg",
+      ["提米.jpg", 1080, 1080],
+      ["幼鸟.jpg", 803, 803],
+      ["astro.jpg", 800, 800],
+      ["steam娘.jpg", 1280, 1280],
       //旅游
-      "天峰岭.jpg",
-      "白羊田.jpg",
-      "嵩山日出.jpg",
-      "颐和园.jpg",
-      "东西涌.jpg",
-      "衡山塔.jpg",
-      "南昌.jpg",
-      "广州春日.jpg",
-      "天安门.jpg",
-      "王府井教堂.jpg",
-      "西安.jpg",
-      "重庆.jpg",
-      "滕王阁.jpg",
-      "洪崖洞.jpg",
-      "张家界.jpg",
+      ["天峰岭.jpg", 1279, 1706],
+      ["白羊田.jpg", 1706, 1279],
+      ["嵩山日出.jpg", 1264, 948],
+      ["颐和园.jpg", 1279, 1706],
+      ["东西涌.jpg", 1706, 1279],
+      ["衡山塔.jpg", 1364, 1024],
+      ["南昌.jpg", 1706, 1279],
+      ["广州春日.jpg", 1279, 1706],
+      ["天安门.jpg", 1706, 1279],
+      ["王府井教堂.jpg", 1279, 1706],
+      ["西安.jpg", 1706, 1279],
+      ["重庆.jpg", 1706, 1279],
+      ["滕王阁.jpg", 1279, 1706],
+      ["洪崖洞.jpg", 1279, 1706],
+      ["张家界.jpg", 1706, 1279],
       //演唱会
-      "毛不易.jpg",
-      "王心凌.jpg",
-      "陶喆.jpg",
-      "李荣浩.jpg",
-      "薛之谦.jpg",
+      ["毛不易.jpg", 2275, 1279],
+      ["王心凌.jpg", 810, 1154],
+      ["陶喆.jpg", 1706, 1279],
+      ["李荣浩.jpg", 1279, 1706],
+      ["薛之谦.jpg", 1279, 1706],
       //其他要素
-      "老友记.jpg",
-      "小窝.jpg",
-      "星露谷物语.jpg",
-      "花花.jpg",
+      ["老友记.jpg", 1264, 921],
+      ["小窝.jpg", 1440, 1080],
+      ["星露谷物语.jpg", 1264, 825],
+      ["花花.jpg", 1279, 1706],
     ];
-    
+
     const wall = document.getElementById("wall");
     const preview = document.getElementById("preview");
 
     let currentPhotoEl = null; // 记录当前点开的照片 DOM
-    
-    // 新增：记录已放置的照片位置，防止过度重叠
-    const placedPhotos = [];
-    // 照片尺寸+安全间距
-    const PHOTO_SIZE = 220;
-    const SAFE_GAP = 50;
-    
-    // 判断是否重叠
-    function checkOverlap(x, y) {
-      for(let item of placedPhotos) {
-        const disX = Math.abs(x - item.x);
-        const disY = Math.abs(y - item.y);
-        if(disX < PHOTO_SIZE + SAFE_GAP && disY < PHOTO_SIZE + SAFE_GAP) {
-          return true;
-        }
-      }
-      return false;
-    }
-    
-    // 获取不重叠的随机坐标
-    function getSafePos() {
-      const maxX = window.innerWidth - PHOTO_SIZE - 40;
-      const maxY = window.innerHeight - PHOTO_SIZE - 40;
-      let x, y;
-      let count = 0;
-      // 最多尝试50次，避免卡死
-      do {
-        x = Math.random() * maxX + 20;
-        y = Math.random() * maxY + 20;
-        count++;
-      } while (checkOverlap(x,y) && count < 50);
-      
-      placedPhotos.push({x,y});
-      return {x,y};
-    }
 
-    // 1. 初始化照片墙
-    images.forEach((src, index) => {
-      const el = document.createElement("div");
+    // 按原图宽高比分行，加载期间也为照片预留位置。
+    const photos = images.map(([src, width, height]) => {
+      const el = document.createElement("button");
       el.className = "photo";
-      el.innerHTML = `<img src="${src}">`;
-
-      // 预先生成随机旋转角度，并存到 dataset 中，避免后续去解析 transform 矩阵
-      const rotateDeg = (Math.random() - 0.5) * 30; 
-      el.dataset.rot = rotateDeg;
-
-      // 保证图片不要超出屏幕边界太多，改用防重叠定位
-      const pos = getSafePos();
-      el.style.left = pos.x + "px";
-      el.style.top = pos.y + "px";
-      el.style.transform = `rotate(${rotateDeg}deg)`;
-      el.style.zIndex = index + 1;
-
-      wall.appendChild(el);
-      initDragAndClick(el, src);
+      el.draggable = true;
+      const img = new Image();
+      img.alt = src.replace(/\.jpg$/, "");
+      img.draggable = false;
+      img.width = width;
+      img.height = height;
+      img.src = src;
+      el.append(img);
+      el.onclick = () => openFromPhoto(el, src);
+      wall.append(el);
+      return el;
     });
 
-    // 2. 拖拽与点击逻辑整合
-    // 修复了之前给 document 疯狂绑定事件导致的内存泄漏和冲突
-    let highestZ = 100;
-
-    function initDragAndClick(el, src) {
-      let isDragging = false;
-      let startX, startY;
-      let initialLeft, initialTop;
-
-      el.addEventListener("mousedown", e => {
-        isDragging = true;
-        
-        // 记录鼠标按下时的坐标
-        startX = e.clientX;
-        startY = e.clientY;
-        
-        // 记录照片当前的位置
-        initialLeft = parseFloat(el.style.left);
-        initialTop = parseFloat(el.style.top);
-        
-        // 提升层级
-        highestZ++;
-        el.style.zIndex = highestZ;
-      });
-
-      document.addEventListener("mousemove", e => {
-        if (!isDragging) return;
-        
-        const dx = e.clientX - startX;
-        const dy = e.clientY - startY;
-        
-        // 实时改变位置（因为保留了 rotate，所以加上去）
-        el.style.left = `${initialLeft + dx}px`;
-        el.style.top = `${initialTop + dy}px`;
-      });
-
-      document.addEventListener("mouseup", e => {
-        if (!isDragging) return;
-        isDragging = false;
-
-        // 计算鼠标移动的总距离
-        const dx = e.clientX - startX;
-        const dy = e.clientY - startY;
-        const distance = Math.sqrt(dx * dx + dy * dy);
-
-        // 如果移动距离小于 5 像素，我们认为这是一次“点击”而不是“拖拽”
-        if (distance < 5) {
-          openFromPhoto(el, src);
+    function layout() {
+      const width = wall.clientWidth;
+      const gap = parseFloat(getComputedStyle(wall).gap);
+      const frame = 2 * parseFloat(getComputedStyle(photos[0]).paddingLeft);
+      const ratios = photos.map(({ firstChild: img }) => Number(img.getAttribute("width")) / Number(img.getAttribute("height")));
+      const target = width / Math.min(5, Math.max(2, Math.round(width / 270)));
+      // 选取整面墙行高差异最小的分组，避免最后一行只剩一张大图。
+      const cost = [0], prev = [];
+      for (let end = 1; end <= photos.length; end++) {
+        cost[end] = Infinity;
+        let sum = 0;
+        for (let start = end - 1; start >= 0; start--) {
+          sum += ratios[start];
+          const height = (width + gap - (end - start) * (gap + frame)) / sum;
+          if (height <= 0) break;
+          const score = cost[start] + (height - target) ** 2;
+          if (score < cost[end]) {
+            cost[end] = score;
+            prev[end] = { start, height };
+          }
         }
-      });
+      }
+      for (let end = photos.length; end > 0;) {
+        const { start, height } = prev[end];
+        for (let i = start; i < end; i++) {
+          photos[i].style.width = (height * ratios[i] + frame - .05) + "px";
+          photos[i].style.height = (height + frame) + "px";
+        }
+        end = start;
+      }
     }
+    layout();
+    new ResizeObserver(layout).observe(wall);
 
-    // 3. 核心：飞跃放大动画 (FLIP 思想)
+    let dragged;
+    wall.addEventListener("dragstart", e => {
+      dragged = e.target.closest(".photo");
+      e.dataTransfer.setData("text/plain", dragged.firstChild.alt);
+      dragged.classList.add("dragging");
+    });
+    wall.addEventListener("dragover", e => {
+      if (dragged) e.preventDefault();
+    });
+    wall.addEventListener("drop", e => {
+      if (!dragged) return;
+      e.preventDefault();
+      const a = photos.indexOf(dragged);
+      const b = photos.indexOf(e.target.closest(".photo"));
+      if (b < 0 || a === b) return;
+      [photos[a], photos[b]] = [photos[b], photos[a]];
+      dragged.classList.remove("dragging");
+      dragged = null;
+      wall.replaceChildren(...photos);
+      layout();
+    });
+    wall.addEventListener("dragend", () => {
+      dragged?.classList.remove("dragging");
+      dragged = null;
+    });
+
     function openFromPhoto(photoEl, src) {
       currentPhotoEl = photoEl;
-
-      // 【技巧】为了获取准确的宽高和坐标，必须先临时移除旋转！
-      const rot = photoEl.dataset.rot;
-      photoEl.style.transform = "rotate(0deg)";
       const thumbRect = photoEl.getBoundingClientRect();
-      photoEl.style.transform = `rotate(${rot}deg)`; // 获取完赶紧恢复
 
       // 构建预览界面的 DOM（带着相框 wrapper）
       preview.innerHTML = `
@@ -297,7 +246,7 @@
         </div>
       `;
       preview.style.display = "flex";
-      
+
       const wrapper = preview.querySelector('.preview-img-wrapper');
       const img = preview.querySelector('img');
 
@@ -312,8 +261,7 @@
         // 计算缩放比例 (原相框宽度 / 全屏相框宽度)
         const scaleX = thumbRect.width / targetRect.width;
         const scaleY = thumbRect.height / targetRect.height;
-        // 保持比例统一缩放，以高或宽比例最大的为准
-        const scale = Math.max(scaleX, scaleY); 
+
 
         // 计算平移距离 (注意由于 transform-origin 是 top left，所以直接相减)
         const translateX = thumbRect.left - targetRect.left;
@@ -321,15 +269,15 @@
 
         // 【FIRST & INVERT】立即将居中的大图通过 transform "强行" 缩放到原图的位置和角度（不要过渡动画）
         wrapper.style.transition = "none";
-        wrapper.style.transform = `translate(${translateX}px, ${translateY}px) scale(${scaleX}, ${scaleY}) rotate(${rot}deg)`;
+        wrapper.style.transform = `translate(${translateX}px, ${translateY}px) scale(${scaleX}, ${scaleY})`;
 
         // 强迫浏览器重绘 (Reflow)
         wrapper.offsetHeight;
 
         // 【PLAY】开启过渡动画，并将 transform 归零（回到屏幕中央）
         wrapper.style.transition = "transform 0.5s cubic-bezier(0.25, 1, 0.3, 1)";
-        wrapper.style.transform = `translate(0, 0) scale(1) rotate(0deg)`;
-        
+        wrapper.style.transform = `translate(0, 0) scale(1)`;
+
         // 背景渐渐变黑
         preview.classList.add("active");
       };
@@ -340,18 +288,12 @@
       if (!currentPhotoEl) return;
 
       const wrapper = preview.querySelector(".preview-img-wrapper");
-      
-      // 同样，临时移除原图的旋转以获取最新的准确坐标 (以防在预览期间改变了窗口大小)
-      const rot = currentPhotoEl.dataset.rot;
-      currentPhotoEl.style.transform = "rotate(0deg)";
-      const thumbRect = currentPhotoEl.getBoundingClientRect();
-      currentPhotoEl.style.transform = `rotate(${rot}deg)`;
 
-      const targetRect = wrapper.getBoundingClientRect();
+      const thumbRect = currentPhotoEl.getBoundingClientRect();
 
       // 这里直接使用 wrapper 本身未经缩放的尺寸来计算 (抵消掉 scale 的影响)
       wrapper.style.transition = "none";
-      wrapper.style.transform = "translate(0, 0) scale(1) rotate(0deg)";
+      wrapper.style.transform = "translate(0, 0) scale(1)";
       const baseRect = wrapper.getBoundingClientRect();
 
       const scaleX = thumbRect.width / baseRect.width;
@@ -365,8 +307,8 @@
 
       // 开启过渡动画，飞回原位
       wrapper.style.transition = "transform 0.4s cubic-bezier(0.25, 1, 0.3, 1)";
-      wrapper.style.transform = `translate(${translateX}px, ${translateY}px) scale(${scaleX}, ${scaleY}) rotate(${rot}deg)`;
-      
+      wrapper.style.transform = `translate(${translateX}px, ${translateY}px) scale(${scaleX}, ${scaleY})`;
+
       // 背景变透明
       preview.classList.remove("active");
 
