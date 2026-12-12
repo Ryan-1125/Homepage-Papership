@@ -1,0 +1,77 @@
+[
+  {
+    "name": "look-left",
+    "source_box": [
+      47,
+      13,
+      378,
+      683
+    ],
+    "scale": 0.849478390461997,
+    "offset": [
+      26,
+      16
+    ],
+    "baseline": 585
+  },
+  {
+    "name": "look-right",
+    "source_box": [
+      445,
+      12,
+      785,
+      683
+    ],
+    "scale": 0.849478390461997,
+    "offset": [
+      17,
+      15
+    ],
+    "baseline": 585
+  },
+  {
+    "name": "hat-raise",
+    "source_box": [
+      885,
+      19,
+      1226,
+      683
+    ],
+    "scale": 0.849478390461997,
+    "offset": [
+      19,
+      21
+    ],
+    "baseline": 585
+  },
+  {
+    "name": "hat-touch",
+    "source_box": [
+      1327,
+      20,
+      1666,
+      683
+    ],
+    "scale": 0.849478390461997,
+    "offset": [
+      22,
+      22
+    ],
+    "baseline": 585
+  },
+  {
+    "name": "hat-lower",
+    "source_box": [
+      1770,
+      20,
+      2108,
+      683
+    ],
+    "scale": 0.849478390461997,
+    "offset": [
+      23,
+      22
+    ],
+    "baseline": 585
+  }
+]

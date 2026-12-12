@@ -1,0 +1,33 @@
+const atlasURL=new URL('./assets/fenfen-spritesheet.png',import.meta.url).href;
+const counts=[6,8,8,4,5,8,6,6,6,8,8];
+export function createPet({parent=document.body,size=192,toggleButton=null}={}){
+ const root=document.createElement('div');root.className='pp-pet';root.style.setProperty('--pet-size',`${size}px`);
+ root.innerHTML='<div class="pp-pet__bubble" role="status" hidden></div><div class="pp-pet__motion"><button class="pp-pet__body" aria-label="Pinky：点击互动，按住拖动"><canvas class="pp-pet__image" width="192" height="208" aria-label="Pinky桌宠"></canvas></button></div><button class="pp-pet__hide" aria-label="隐藏Pinky">×</button>';
+ const restore=toggleButton??document.createElement('button');if(!toggleButton){restore.className='pp-pet__restore';restore.textContent='唤回Pinky';restore.hidden=true;parent.append(restore)}else{root.querySelector('.pp-pet__hide').remove()}parent.append(root);
+ const body=root.querySelector('.pp-pet__body'),canvas=root.querySelector('canvas'),ctx=canvas.getContext('2d'),bubble=root.querySelector('[role=status]'),atlas=new Image(),abort=new AbortController(),reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ let row=0,col=0,once=false,timer=0,gazeTimer=0,bubbleTimer=0,drag=null,disposed=false,loaded=false,lastFidget=0,custom=false,gazeRAF=0,pointer=null;
+ const on=(el,name,fn)=>el.addEventListener(name,fn,{signal:abort.signal});
+ function draw(r,c){if(!loaded||disposed)return;row=r;col=Math.max(0,Math.min(counts[r]-1,c));root.dataset.row=r;root.dataset.frame=col;ctx.clearRect(0,0,canvas.width,canvas.height);ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';ctx.drawImage(atlas,col*192,row*208,192,208,0,0,canvas.width,canvas.height)}
+ function resizeCanvas(){const width=canvas.getBoundingClientRect().width;if(!width)return;const dpr=window.devicePixelRatio||1;const w=Math.round(width*dpr),h=Math.round(width*208/192*dpr);if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;draw(row,col)}}
+ const observer=new ResizeObserver(resizeCanvas);observer.observe(canvas);
+ const duration=r=>r===0?260:r===3?110:r===4?120:125;
+ function play(r=0,single=false){clearTimeout(timer);clearTimeout(gazeTimer);once=single;col=0;root.dataset.state=r===0?'idle':'action';draw(r,0);if(loaded&&!root.hidden&&!document.hidden&&!reduced.matches)timer=setTimeout(step,duration(r))}
+ function step(){if(disposed||root.hidden||document.hidden||drag)return;if(once&&col===counts[row]-1){play();return}if(row===0&&Date.now()-lastFidget>11000){lastFidget=Date.now();play([6,7,8][Math.floor(Math.random()*3)],true);return}draw(row,(col+1)%counts[row]);timer=setTimeout(step,duration(row))}
+ function say(text){clearTimeout(bubbleTimer);bubble.textContent=text;bubble.hidden=false;bubbleTimer=setTimeout(()=>bubble.hidden=true,2200)}
+ function react(){play(Math.random()<.75?3:4,true);say('你好呀！')}
+ function reset(){root.style.setProperty('--pet-lean','0deg')}
+ function place(x,y){const b=root.getBoundingClientRect();root.style.left=`${Math.max(0,Math.min(innerWidth-b.width,x))}px`;root.style.top=`${Math.max(0,Math.min(innerHeight-b.height,y))}px`;root.style.bottom='auto'}
+ on(body,'pointerdown',e=>{if(e.button!==0)return;clearTimeout(timer);clearTimeout(gazeTimer);const b=root.getBoundingClientRect();drag={id:e.pointerId,x:e.clientX,y:e.clientY,left:b.left,top:b.top,moved:false,lastX:e.clientX,time:performance.now()};root.style.setProperty('--pet-grab-x',`${e.clientX-b.left}px`);root.style.setProperty('--pet-grab-y',`${e.clientY-b.top}px`);body.setPointerCapture(e.pointerId)});
+ on(body,'pointermove',e=>{if(!drag||drag.id!==e.pointerId)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.hypot(dx,dy)>6){drag.moved=true;custom=true;root.dataset.state='drag';bubble.hidden=true;draw(6,0);place(drag.left+dx,drag.top+dy);const now=performance.now();if(!reduced.matches)root.style.setProperty('--pet-lean',`${Math.max(-15,Math.min(15,-10*(e.clientX-drag.lastX)/Math.max(12,now-drag.time)))}deg`);drag.lastX=e.clientX;drag.time=now}});
+ function release(e){if(!drag||e.pointerId!==drag.id)return;const moved=drag.moved;drag=null;reset();if(body.hasPointerCapture(e.pointerId))body.releasePointerCapture(e.pointerId);if(moved||e.type!=='pointerup')play();else react()}
+ on(body,'pointerup',release);on(body,'pointercancel',release);on(body,'lostpointercapture',()=>{if(drag){drag=null;reset();play()}});on(body,'click',e=>{if(e.detail===0)react()});
+ function follow(){gazeRAF=0;if(!pointer||!loaded||drag||root.hidden||document.hidden||reduced.matches)return;const b=root.getBoundingClientRect(),dx=pointer.x-b.left-b.width/2,dy=pointer.y-b.top-b.height*.35;if(Math.hypot(dx,dy)<10)return;clearTimeout(timer);clearTimeout(gazeTimer);once=false;const direction=Math.round((Math.atan2(dx,-dy)+Math.PI*2)%(Math.PI*2)/(Math.PI/8))%16;const r=9+Math.floor(direction/8),c=direction%8;if(row!==r||col!==c)draw(r,c);root.dataset.state='look';gazeTimer=setTimeout(()=>play(),1600)}
+ on(window,'pointermove',e=>{if(e.pointerType==='touch'||drag)return;pointer={x:e.clientX,y:e.clientY};if(!gazeRAF)gazeRAF=requestAnimationFrame(follow)});
+ function visible(show){clearTimeout(timer);clearTimeout(gazeTimer);clearTimeout(bubbleTimer);bubble.hidden=true;drag=null;reset();root.hidden=!show;if(!toggleButton)restore.hidden=show;else{restore.setAttribute('aria-pressed',String(show));restore.setAttribute('aria-label',show?'隐藏 Pinky':'唤回 Pinky')}if(show){custom=false;root.style.removeProperty('left');root.style.removeProperty('top');root.style.removeProperty('bottom');play();body.focus()}else restore.focus()}
+ if(!toggleButton)on(root.querySelector('.pp-pet__hide'),'click',()=>visible(false));on(restore,'click',()=>visible(toggleButton?root.hidden:true));on(window,'resize',()=>{resizeCanvas();if(custom){const b=root.getBoundingClientRect();place(b.left,b.top)}});
+ on(document,'visibilitychange',()=>{clearTimeout(timer);clearTimeout(gazeTimer);drag=null;reset();root.classList.toggle('pp-pet--paused',document.hidden);if(!document.hidden)play()});on(reduced,'change',()=>play());
+ atlas.onload=()=>{if(disposed)return;if(atlas.naturalWidth!==1536||atlas.naturalHeight!==2288){root.hidden=true;console.error('Pinky精灵图尺寸不符');return}loaded=true;lastFidget=Date.now();play()};atlas.onerror=()=>{root.hidden=true;console.error('Pinky精灵图加载失败')};atlas.src=atlasURL;
+ return{show:()=>visible(true),hide:()=>visible(false),destroy(){disposed=true;abort.abort();observer.disconnect();cancelAnimationFrame(gazeRAF);clearTimeout(timer);clearTimeout(gazeTimer);clearTimeout(bubbleTimer);atlas.onload=null;atlas.onerror=null;root.remove();if(!toggleButton)restore.remove()}};
+}
+
+

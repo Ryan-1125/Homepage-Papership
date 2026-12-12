@@ -1,0 +1,35 @@
+{
+  "status": "candidate",
+  "frameWidth": 384,
+  "frameHeight": 416,
+  "columns": 12,
+  "rows": 11,
+  "counts": [
+    6,
+    12,
+    12,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    8,
+    8
+  ],
+  "rowNames": [
+    "idle",
+    "run-right",
+    "run-left",
+    "wave",
+    "jump",
+    "failed",
+    "waiting",
+    "work",
+    "review",
+    "look-a",
+    "look-b"
+  ],
+  "sha256": "339690a228e91ed0b0cfe87fc1ba0f7ed8ec64562331e147c95c8960edc7fbdd",
+  "originalDesktopAssetsModified": false
+}

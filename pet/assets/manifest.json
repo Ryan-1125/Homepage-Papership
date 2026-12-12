@@ -1,0 +1,19 @@
+{
+  "idle": [
+    "idle-0.png",
+    "idle-1.png",
+    "idle-2.png"
+  ],
+  "walk": [
+    "walk-0.png",
+    "walk-1.png",
+    "walk-2.png",
+    "walk-3.png"
+  ],
+  "sleep": [
+    "sleep-0.png"
+  ],
+  "happy": [
+    "happy-0.png"
+  ]
+}

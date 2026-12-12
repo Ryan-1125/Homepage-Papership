@@ -1,0 +1,17 @@
+{
+  "frame_count": 82,
+  "expected": 82,
+  "atlas_size": [
+    4608,
+    4576
+  ],
+  "all_frames_correct_size": true,
+  "all_transparent": true,
+  "no_upscaling": true,
+  "runtime_rows_tested": 9,
+  "runtime_errors": [],
+  "status": "candidate_for_visual_review",
+  "notes": [
+    "Cross-strip running gait and subtle adjacent look directions need visual approval; not switched to default."
+  ]
+}

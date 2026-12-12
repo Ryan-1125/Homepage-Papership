@@ -1,0 +1,1314 @@
+[
+  {
+    "row": "idle",
+    "frame": 0,
+    "source_box": [
+      22,
+      27,
+      349,
+      660
+    ],
+    "scale": 0.6066350710900474,
+    "offset": [
+      93,
+      16
+    ],
+    "baseline": 400
+  },
+  {
+    "row": "idle",
+    "frame": 1,
+    "source_box": [
+      386,
+      27,
+      710,
+      660
+    ],
+    "scale": 0.6066350710900474,
+    "offset": [
+      94,
+      16
+    ],
+    "baseline": 400
+  },
+  {
+    "row": "idle",
+    "frame": 2,
+    "source_box": [
+      747,
+      27,
+      1073,
+      660
+    ],
+    "scale": 0.6066350710900474,
+    "offset": [
+      93,
+      16
+    ],
+    "baseline": 400
+  },
+  {
+    "row": "idle",
+    "frame": 3,
+    "source_box": [
+      1109,
+      27,
+      1435,
+      660
+    ],
+    "scale": 0.6066350710900474,
+    "offset": [
+      93,
+      16
+    ],
+    "baseline": 400
+  },
+  {
+    "row": "idle",
+    "frame": 4,
+    "source_box": [
+      1471,
+      27,
+      1797,
+      660
+    ],
+    "scale": 0.6066350710900474,
+    "offset": [
+      93,
+      16
+    ],
+    "baseline": 400
+  },
+  {
+    "row": "idle",
+    "frame": 5,
+    "source_box": [
+      1834,
+      27,
+      2158,
+      660
+    ],
+    "scale": 0.6066350710900474,
+    "offset": [
+      94,
+      16
+    ],
+    "baseline": 400
+  },
+  {
+    "row": "run-right",
+    "frame": 0,
+    "source_box": [
+      41,
+      18,
+      511,
+      715
+    ],
+    "scale": 0.5385694249649369,
+    "offset": [
+      65,
+      24
+    ],
+    "baseline": 399
+  },
+  {
+    "row": "run-right",
+    "frame": 1,
+    "source_box": [
+      589,
+      26,
+      1054,
+      716
+    ],
+    "scale": 0.5385694249649369,
+    "offset": [
+      67,
+      28
+    ],
+    "baseline": 400
+  },
+  {
+    "row": "run-right",
+    "frame": 2,
+    "source_box": [
+      1131,
+      18,
+      1595,
+      705
+    ],
+    "scale": 0.5385694249649369,
+    "offset": [
+      67,
+      24
+    ],
+    "baseline": 394
+  },
+  {
+    "row": "run-right",
+    "frame": 3,
+    "source_box": [
+      1681,
+      3,
+      2141,
+      634
+    ],
+    "scale": 0.5385694249649369,
+    "offset": [
+      68,
+      16
+    ],
+    "baseline": 356
+  },
+  {
+    "row": "run-right",
+    "frame": 4,
+    "source_box": [
+      42,
+      5,
+      512,
+      638
+    ],
+    "scale": 0.5477888730385164,
+    "offset": [
+      63,
+      16
+    ],
+    "baseline": 363
+  },
+  {
+    "row": "run-right",
+    "frame": 5,
+    "source_box": [
+      578,
+      18,
+      1032,
+      695
+    ],
+    "scale": 0.5477888730385164,
+    "offset": [
+      68,
+      23
+    ],
+    "baseline": 394
+  },
+  {
+    "row": "run-right",
+    "frame": 6,
+    "source_box": [
+      1126,
+      23,
+      1576,
+      706
+    ],
+    "scale": 0.5477888730385164,
+    "offset": [
+      69,
+      26
+    ],
+    "baseline": 400
+  },
+  {
+    "row": "run-right",
+    "frame": 7,
+    "source_box": [
+      1676,
+      34,
+      2123,
+      705
+    ],
+    "scale": 0.5477888730385164,
+    "offset": [
+      70,
+      31
+    ],
+    "baseline": 399
+  },
+  {
+    "row": "run-right",
+    "frame": 8,
+    "source_box": [
+      39,
+      8,
+      485,
+      707
+    ],
+    "scale": 0.5493562231759657,
+    "offset": [
+      69,
+      16
+    ],
+    "baseline": 400
+  },
+  {
+    "row": "run-right",
+    "frame": 9,
+    "source_box": [
+      576,
+      9,
+      1036,
+      622
+    ],
+    "scale": 0.5493562231759657,
+    "offset": [
+      66,
+      16
+    ],
+    "baseline": 353
+  },
+  {
+    "row": "run-right",
+    "frame": 10,
+    "source_box": [
+      1122,
+      11,
+      1580,
+      665
+    ],
+    "scale": 0.5493562231759657,
+    "offset": [
+      66,
+      18
+    ],
+    "baseline": 377
+  },
+  {
+    "row": "run-right",
+    "frame": 11,
+    "source_box": [
+      1674,
+      23,
+      2128,
+      707
+    ],
+    "scale": 0.5493562231759657,
+    "offset": [
+      67,
+      24
+    ],
+    "baseline": 400
+  },
+  {
+    "row": "run-left",
+    "frame": 0,
+    "source_box": [
+      91,
+      19,
+      535,
+      707
+    ],
+    "scale": 0.553314121037464,
+    "offset": [
+      69,
+      19
+    ],
+    "baseline": 400
+  },
+  {
+    "row": "run-left",
+    "frame": 1,
+    "source_box": [
+      628,
+      23,
+      1068,
+      706
+    ],
+    "scale": 0.553314121037464,
+    "offset": [
+      70,
+      21
+    ],
+    "baseline": 399
+  },
+  {
+    "row": "run-left",
+    "frame": 2,
+    "source_box": [
+      1157,
+      24,
+      1606,
+      706
+    ],
+    "scale": 0.553314121037464,
+    "offset": [
+      68,
+      22
+    ],
+    "baseline": 399
+  },
+  {
+    "row": "run-left",
+    "frame": 3,
+    "source_box": [
+      1687,
+      13,
+      2151,
+      633
+    ],
+    "scale": 0.553314121037464,
+    "offset": [
+      64,
+      16
+    ],
+    "baseline": 359
+  },
+  {
+    "row": "run-left",
+    "frame": 4,
+    "source_box": [
+      95,
+      11,
+      538,
+      627
+    ],
+    "scale": 0.5477888730385164,
+    "offset": [
+      71,
+      16
+    ],
+    "baseline": 353
+  },
+  {
+    "row": "run-left",
+    "frame": 5,
+    "source_box": [
+      608,
+      19,
+      1078,
+      654
+    ],
+    "scale": 0.5477888730385164,
+    "offset": [
+      63,
+      20
+    ],
+    "baseline": 368
+  },
+  {
+    "row": "run-left",
+    "frame": 6,
+    "source_box": [
+      1169,
+      27,
+      1615,
+      708
+    ],
+    "scale": 0.5477888730385164,
+    "offset": [
+      70,
+      25
+    ],
+    "baseline": 398
+  },
+  {
+    "row": "run-left",
+    "frame": 7,
+    "source_box": [
+      1712,
+      33,
+      2162,
+      712
+    ],
+    "scale": 0.5477888730385164,
+    "offset": [
+      69,
+      28
+    ],
+    "baseline": 400
+  },
+  {
+    "row": "run-left",
+    "frame": 8,
+    "source_box": [
+      87,
+      13,
+      529,
+      705
+    ],
+    "scale": 0.553314121037464,
+    "offset": [
+      70,
+      17
+    ],
+    "baseline": 400
+  },
+  {
+    "row": "run-left",
+    "frame": 9,
+    "source_box": [
+      632,
+      11,
+      1073,
+      644
+    ],
+    "scale": 0.553314121037464,
+    "offset": [
+      70,
+      16
+    ],
+    "baseline": 366
+  },
+  {
+    "row": "run-left",
+    "frame": 10,
+    "source_box": [
+      1178,
+      13,
+      1617,
+      671
+    ],
+    "scale": 0.553314121037464,
+    "offset": [
+      71,
+      17
+    ],
+    "baseline": 381
+  },
+  {
+    "row": "run-left",
+    "frame": 11,
+    "source_box": [
+      1692,
+      31,
+      2161,
+      672
+    ],
+    "scale": 0.553314121037464,
+    "offset": [
+      62,
+      27
+    ],
+    "baseline": 382
+  },
+  {
+    "row": "wave",
+    "frame": 0,
+    "source_box": [
+      25,
+      28,
+      344,
+      664
+    ],
+    "scale": 0.6037735849056604,
+    "offset": [
+      94,
+      16
+    ],
+    "baseline": 400
+  },
+  {
+    "row": "wave",
+    "frame": 1,
+    "source_box": [
+      388,
+      28,
+      707,
+      664
+    ],
+    "scale": 0.6037735849056604,
+    "offset": [
+      95,
+      16
+    ],
+    "baseline": 400
+  },
+  {
+    "row": "wave",
+    "frame": 2,
+    "source_box": [
+      750,
+      28,
+      1068,
+      664
+    ],
+    "scale": 0.6037735849056604,
+    "offset": [
+      95,
+      16
+    ],
+    "baseline": 400
+  },
+  {
+    "row": "wave",
+    "frame": 3,
+    "source_box": [
+      1112,
+      28,
+      1431,
+      664
+    ],
+    "scale": 0.6037735849056604,
+    "offset": [
+      95,
+      16
+    ],
+    "baseline": 400
+  },
+  {
+    "row": "wave",
+    "frame": 4,
+    "source_box": [
+      1474,
+      28,
+      1793,
+      664
+    ],
+    "scale": 0.6037735849056604,
+    "offset": [
+      95,
+      16
+    ],
+    "baseline": 400
+  },
+  {
+    "row": "wave",
+    "frame": 5,
+    "source_box": [
+      1837,
+      28,
+      2156,
+      664
+    ],
+    "scale": 0.6037735849056604,
+    "offset": [
+      95,
+      16
+    ],
+    "baseline": 400
+  },
+  {
+    "row": "jump",
+    "frame": 0,
+    "source_box": [
+      37,
+      146,
+      342,
+      701
+    ],
+    "scale": 0.56973293768546,
+    "offset": [
+      108,
+      84
+    ],
+    "baseline": 400
+  },
+  {
+    "row": "jump",
+    "frame": 1,
+    "source_box": [
+      401,
+      118,
+      704,
+      690
+    ],
+    "scale": 0.56973293768546,
+    "offset": [
+      114,
+      68
+    ],
+    "baseline": 394
+  },
+  {
+    "row": "jump",
+    "frame": 2,
+    "source_box": [
+      758,
+      71,
+      1059,
+      636
+    ],
+    "scale": 0.56973293768546,
+    "offset": [
+      112,
+      41
+    ],
+    "baseline": 363
+  },
+  {
+    "row": "jump",
+    "frame": 3,
+    "source_box": [
+      1115,
+      27,
+      1416,
+      589
+    ],
+    "scale": 0.56973293768546,
+    "offset": [
+      111,
+      16
+    ],
+    "baseline": 336
+  },
+  {
+    "row": "jump",
+    "frame": 4,
+    "source_box": [
+      1476,
+      83,
+      1777,
+      650
+    ],
+    "scale": 0.56973293768546,
+    "offset": [
+      112,
+      48
+    ],
+    "baseline": 371
+  },
+  {
+    "row": "jump",
+    "frame": 5,
+    "source_box": [
+      1840,
+      155,
+      2142,
+      701
+    ],
+    "scale": 0.56973293768546,
+    "offset": [
+      108,
+      89
+    ],
+    "baseline": 400
+  },
+  {
+    "row": "failed",
+    "frame": 0,
+    "source_box": [
+      29,
+      25,
+      341,
+      659
+    ],
+    "scale": 0.6056782334384858,
+    "offset": [
+      98,
+      16
+    ],
+    "baseline": 400
+  },
+  {
+    "row": "failed",
+    "frame": 1,
+    "source_box": [
+      389,
+      30,
+      703,
+      659
+    ],
+    "scale": 0.6056782334384858,
+    "offset": [
+      97,
+      19
+    ],
+    "baseline": 400
+  },
+  {
+    "row": "failed",
+    "frame": 2,
+    "source_box": [
+      752,
+      45,
+      1064,
+      659
+    ],
+    "scale": 0.6056782334384858,
+    "offset": [
+      97,
+      28
+    ],
+    "baseline": 400
+  },
+  {
+    "row": "failed",
+    "frame": 3,
+    "source_box": [
+      1112,
+      56,
+      1428,
+      659
+    ],
+    "scale": 0.6056782334384858,
+    "offset": [
+      96,
+      35
+    ],
+    "baseline": 400
+  },
+  {
+    "row": "failed",
+    "frame": 4,
+    "source_box": [
+      1475,
+      32,
+      1789,
+      659
+    ],
+    "scale": 0.6056782334384858,
+    "offset": [
+      96,
+      20
+    ],
+    "baseline": 400
+  },
+  {
+    "row": "failed",
+    "frame": 5,
+    "source_box": [
+      1838,
+      25,
+      2151,
+      659
+    ],
+    "scale": 0.6056782334384858,
+    "offset": [
+      97,
+      16
+    ],
+    "baseline": 400
+  },
+  {
+    "row": "waiting",
+    "frame": 0,
+    "source_box": [
+      39,
+      22,
+      364,
+      663
+    ],
+    "scale": 0.5853658536585366,
+    "offset": [
+      95,
+      25
+    ],
+    "baseline": 400
+  },
+  {
+    "row": "waiting",
+    "frame": 1,
+    "source_box": [
+      405,
+      19,
+      728,
+      663
+    ],
+    "scale": 0.5853658536585366,
+    "offset": [
+      98,
+      23
+    ],
+    "baseline": 400
+  },
+  {
+    "row": "waiting",
+    "frame": 2,
+    "source_box": [
+      768,
+      7,
+      1090,
+      663
+    ],
+    "scale": 0.5853658536585366,
+    "offset": [
+      99,
+      16
+    ],
+    "baseline": 400
+  },
+  {
+    "row": "waiting",
+    "frame": 3,
+    "source_box": [
+      1122,
+      7,
+      1446,
+      663
+    ],
+    "scale": 0.5853658536585366,
+    "offset": [
+      94,
+      16
+    ],
+    "baseline": 400
+  },
+  {
+    "row": "waiting",
+    "frame": 4,
+    "source_box": [
+      1461,
+      22,
+      1782,
+      663
+    ],
+    "scale": 0.5853658536585366,
+    "offset": [
+      98,
+      25
+    ],
+    "baseline": 400
+  },
+  {
+    "row": "waiting",
+    "frame": 5,
+    "source_box": [
+      1820,
+      22,
+      2143,
+      663
+    ],
+    "scale": 0.5853658536585366,
+    "offset": [
+      98,
+      25
+    ],
+    "baseline": 400
+  },
+  {
+    "row": "work",
+    "frame": 0,
+    "source_box": [
+      21,
+      15,
+      343,
+      664
+    ],
+    "scale": 0.5916795069337443,
+    "offset": [
+      97,
+      16
+    ],
+    "baseline": 400
+  },
+  {
+    "row": "work",
+    "frame": 1,
+    "source_box": [
+      384,
+      15,
+      705,
+      664
+    ],
+    "scale": 0.5916795069337443,
+    "offset": [
+      97,
+      16
+    ],
+    "baseline": 400
+  },
+  {
+    "row": "work",
+    "frame": 2,
+    "source_box": [
+      746,
+      15,
+      1067,
+      664
+    ],
+    "scale": 0.5916795069337443,
+    "offset": [
+      97,
+      16
+    ],
+    "baseline": 400
+  },
+  {
+    "row": "work",
+    "frame": 3,
+    "source_box": [
+      1108,
+      15,
+      1429,
+      664
+    ],
+    "scale": 0.5916795069337443,
+    "offset": [
+      97,
+      16
+    ],
+    "baseline": 400
+  },
+  {
+    "row": "work",
+    "frame": 4,
+    "source_box": [
+      1470,
+      15,
+      1791,
+      664
+    ],
+    "scale": 0.5916795069337443,
+    "offset": [
+      97,
+      16
+    ],
+    "baseline": 400
+  },
+  {
+    "row": "work",
+    "frame": 5,
+    "source_box": [
+      1832,
+      15,
+      2152,
+      664
+    ],
+    "scale": 0.5916795069337443,
+    "offset": [
+      97,
+      16
+    ],
+    "baseline": 400
+  },
+  {
+    "row": "review",
+    "frame": 0,
+    "source_box": [
+      21,
+      17,
+      344,
+      654
+    ],
+    "scale": 0.5962732919254659,
+    "offset": [
+      95,
+      20
+    ],
+    "baseline": 400
+  },
+  {
+    "row": "review",
+    "frame": 1,
+    "source_box": [
+      384,
+      14,
+      704,
+      654
+    ],
+    "scale": 0.5962732919254659,
+    "offset": [
+      96,
+      18
+    ],
+    "baseline": 400
+  },
+  {
+    "row": "review",
+    "frame": 2,
+    "source_box": [
+      745,
+      13,
+      1066,
+      654
+    ],
+    "scale": 0.5962732919254659,
+    "offset": [
+      95,
+      18
+    ],
+    "baseline": 400
+  },
+  {
+    "row": "review",
+    "frame": 3,
+    "source_box": [
+      1103,
+      10,
+      1429,
+      654
+    ],
+    "scale": 0.5962732919254659,
+    "offset": [
+      93,
+      16
+    ],
+    "baseline": 400
+  },
+  {
+    "row": "review",
+    "frame": 4,
+    "source_box": [
+      1462,
+      10,
+      1778,
+      654
+    ],
+    "scale": 0.5962732919254659,
+    "offset": [
+      91,
+      16
+    ],
+    "baseline": 400
+  },
+  {
+    "row": "review",
+    "frame": 5,
+    "source_box": [
+      1832,
+      17,
+      2152,
+      654
+    ],
+    "scale": 0.5962732919254659,
+    "offset": [
+      96,
+      20
+    ],
+    "baseline": 400
+  },
+  {
+    "row": "look-a",
+    "frame": 0,
+    "source_box": [
+      11,
+      60,
+      281,
+      608
+    ],
+    "scale": 0.6994535519125683,
+    "offset": [
+      92,
+      17
+    ],
+    "baseline": 400
+  },
+  {
+    "row": "look-a",
+    "frame": 1,
+    "source_box": [
+      290,
+      60,
+      551,
+      608
+    ],
+    "scale": 0.6994535519125683,
+    "offset": [
+      97,
+      17
+    ],
+    "baseline": 400
+  },
+  {
+    "row": "look-a",
+    "frame": 2,
+    "source_box": [
+      562,
+      60,
+      821,
+      608
+    ],
+    "scale": 0.6994535519125683,
+    "offset": [
+      97,
+      17
+    ],
+    "baseline": 400
+  },
+  {
+    "row": "look-a",
+    "frame": 3,
+    "source_box": [
+      833,
+      60,
+      1092,
+      608
+    ],
+    "scale": 0.6994535519125683,
+    "offset": [
+      97,
+      17
+    ],
+    "baseline": 400
+  },
+  {
+    "row": "look-a",
+    "frame": 4,
+    "source_box": [
+      1103,
+      60,
+      1364,
+      608
+    ],
+    "scale": 0.6994535519125683,
+    "offset": [
+      96,
+      17
+    ],
+    "baseline": 400
+  },
+  {
+    "row": "look-a",
+    "frame": 5,
+    "source_box": [
+      1374,
+      60,
+      1638,
+      608
+    ],
+    "scale": 0.6994535519125683,
+    "offset": [
+      95,
+      17
+    ],
+    "baseline": 400
+  },
+  {
+    "row": "look-a",
+    "frame": 6,
+    "source_box": [
+      1645,
+      60,
+      1908,
+      608
+    ],
+    "scale": 0.6994535519125683,
+    "offset": [
+      95,
+      17
+    ],
+    "baseline": 400
+  },
+  {
+    "row": "look-a",
+    "frame": 7,
+    "source_box": [
+      1916,
+      59,
+      2172,
+      608
+    ],
+    "scale": 0.6994535519125683,
+    "offset": [
+      95,
+      16
+    ],
+    "baseline": 400
+  },
+  {
+    "row": "look-b",
+    "frame": 0,
+    "source_box": [
+      8,
+      54,
+      284,
+      617
+    ],
+    "scale": 0.6772486772486772,
+    "offset": [
+      99,
+      19
+    ],
+    "baseline": 400
+  },
+  {
+    "row": "look-b",
+    "frame": 1,
+    "source_box": [
+      286,
+      54,
+      556,
+      617
+    ],
+    "scale": 0.6772486772486772,
+    "offset": [
+      103,
+      19
+    ],
+    "baseline": 400
+  },
+  {
+    "row": "look-b",
+    "frame": 2,
+    "source_box": [
+      562,
+      54,
+      827,
+      617
+    ],
+    "scale": 0.6772486772486772,
+    "offset": [
+      106,
+      19
+    ],
+    "baseline": 400
+  },
+  {
+    "row": "look-b",
+    "frame": 3,
+    "source_box": [
+      836,
+      54,
+      1099,
+      617
+    ],
+    "scale": 0.6772486772486772,
+    "offset": [
+      108,
+      19
+    ],
+    "baseline": 400
+  },
+  {
+    "row": "look-b",
+    "frame": 4,
+    "source_box": [
+      1108,
+      53,
+      1370,
+      617
+    ],
+    "scale": 0.6772486772486772,
+    "offset": [
+      108,
+      18
+    ],
+    "baseline": 400
+  },
+  {
+    "row": "look-b",
+    "frame": 5,
+    "source_box": [
+      1380,
+      52,
+      1638,
+      617
+    ],
+    "scale": 0.6772486772486772,
+    "offset": [
+      108,
+      17
+    ],
+    "baseline": 400
+  },
+  {
+    "row": "look-b",
+    "frame": 6,
+    "source_box": [
+      1648,
+      51,
+      1905,
+      617
+    ],
+    "scale": 0.6772486772486772,
+    "offset": [
+      106,
+      17
+    ],
+    "baseline": 400
+  },
+  {
+    "row": "look-b",
+    "frame": 7,
+    "source_box": [
+      1915,
+      50,
+      2172,
+      617
+    ],
+    "scale": 0.6772486772486772,
+    "offset": [
+      104,
+      16
+    ],
+    "baseline": 400
+  }
+]
